@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import RingkasanJurnal from './components/RingkasanJurnal'
+import KursPasar from './components/KursPasar'
 import FormJurnal from './components/FormJurnal'
 import DaftarJurnal from './components/DaftarJurnal'
 import Footer from './components/Footer'
@@ -36,6 +37,7 @@ function App() {
           jumlahJual={jumlahJual}
           totalNilai={totalNilai}
         />
+        <KursPasar />
         <div className="tata-letak">
           <FormJurnal onTambah={tambahJurnal} />
           <DaftarJurnal daftarJurnal={daftarJurnal} onHapus={hapusJurnal} />
