@@ -363,3 +363,34 @@
 .tombol-ulang:hover {
   background: #b83636;
 }
+
+/* ===== Week 9: tombol aksi kartu & error global ===== */
+.kartu-aksi {
+  display: flex;
+  gap: 8px;
+}
+
+.tombol-ubah {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  color: var(--navy);
+  background: #fff;
+  border-color: var(--navy);
+}
+
+.tombol-ubah:hover {
+  color: #fff;
+  background: var(--navy);
+}
+
+.utama > .pesan-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.pesan-error-teks {
+  margin: 0;
+}

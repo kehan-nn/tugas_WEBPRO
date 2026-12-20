@@ -1,6 +1,6 @@
 import { formatRupiah, hitungTotal } from '../utils/format'
 
-function KartuJurnal({ ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, status, alasan, onHapus }) {
+function KartuJurnal({ ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, status, alasan, onUbahStatus, onHapus }) {
   const total = hitungTotal({ harga, lot })
 
   return (
@@ -35,9 +35,14 @@ function KartuJurnal({ ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, s
       <p className="kartu-total">{formatRupiah(total)}</p>
       <p className="kartu-alasan">{alasan}</p>
 
-      <button type="button" className="tombol tombol-hapus" onClick={onHapus}>
-        Hapus
-      </button>
+      <div className="kartu-aksi">
+        <button type="button" className="tombol tombol-ubah" onClick={onUbahStatus}>
+          Ubah ke {status === 'hold' ? 'Jual' : 'Hold'}
+        </button>
+        <button type="button" className="tombol tombol-hapus" onClick={onHapus}>
+          Hapus
+        </button>
+      </div>
     </article>
   )
 }

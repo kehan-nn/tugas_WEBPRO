@@ -1,6 +1,6 @@
 import KartuJurnal from './KartuJurnal'
 
-function DaftarJurnal({ daftarJurnal, onHapus }) {
+function DaftarJurnal({ daftarJurnal, onHapus, onUbahStatus }) {
   return (
     <section className="daftar" aria-label="Daftar jurnal">
       <h2 className="judul-bagian">Riwayat Jurnal ({daftarJurnal.length})</h2>
@@ -20,6 +20,7 @@ function DaftarJurnal({ daftarJurnal, onHapus }) {
               sekuritas={jurnal.sekuritas}
               status={jurnal.status}
               alasan={jurnal.alasan}
+              onUbahStatus={() => onUbahStatus(jurnal)}
               onHapus={() => onHapus(jurnal.id)}
             />
           ))}

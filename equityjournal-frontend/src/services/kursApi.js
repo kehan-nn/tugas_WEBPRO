@@ -1,6 +1,3 @@
-// Endpoint publik Frankfurter (data kurs ECB): gratis, tanpa API key, mendukung CORS.
-// Untuk uji kondisi error: ubah BASE_URL jadi salah (mis. 'https://api.frankfurter.dev/v1/salah'),
-// screenshot, lalu kembalikan seperti semula.
 const BASE_URL = 'https://api.frankfurter.dev/v1/latest'
 const MATA_UANG = ['EUR', 'JPY', 'SGD', 'CNY', 'AUD']
 
