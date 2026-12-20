@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
+import { validasiJurnal } from '../utils/validasi'
 
 const nilaiAwal = {
   tanggal: '',
@@ -21,44 +22,32 @@ function FormJurnal({ onTambah }) {
     setNilai({ ...nilai, [name]: nilaiBaru })
   }
 
-  const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
     event.preventDefault()
 
-    const kolomKosong =
-      nilai.tanggal === '' ||
-      nilai.ticker === '' ||
-      nilai.harga === '' ||
-      nilai.lot === '' ||
-      nilai.alasan.trim() === ''
-
-    if (kolomKosong) {
-      setPesanError('Lengkapi tanggal, kode saham, harga, lot, dan alasan beli terlebih dahulu.')
+    const pesan = validasiJurnal(nilai)
+    if (pesan) {
+      setPesanError(pesan)
       return
     }
 
-    if (nilai.ticker.length !== 4) {
-      setPesanError('Kode saham harus terdiri dari 4 huruf.')
-      return
+    try {
+      await onTambah({
+        tanggal: nilai.tanggal,
+        ticker: nilai.ticker,
+        namaPerusahaan: nilai.namaPerusahaan.trim(),
+        harga: Number(nilai.harga),
+        lot: Number(nilai.lot),
+        sekuritas: nilai.sekuritas,
+        status: nilai.status,
+        alasan: nilai.alasan.trim(),
+      })
+      setNilai(nilaiAwal)
+      setPesanError('')
+    } catch (error) {
+      // Pesan dari backend (mis. 409 duplikat atau 400 validasi)
+      setPesanError(error.message)
     }
-
-    if (Number(nilai.harga) < 1 || Number(nilai.lot) < 1) {
-      setPesanError('Harga dan jumlah lot minimal 1.')
-      return
-    }
-
-    onTambah({
-      tanggal: nilai.tanggal,
-      ticker: nilai.ticker,
-      namaPerusahaan: nilai.namaPerusahaan.trim(),
-      harga: Number(nilai.harga),
-      lot: Number(nilai.lot),
-      sekuritas: nilai.sekuritas,
-      status: nilai.status,
-      alasan: nilai.alasan.trim(),
-    })
-
-    setNilai(nilaiAwal)
-    setPesanError('')
   }
 
   return (
@@ -162,4 +151,4 @@ function FormJurnal({ onTambah }) {
   )
 }
 
-export default FormJurnal
+export default memo(FormJurnal)

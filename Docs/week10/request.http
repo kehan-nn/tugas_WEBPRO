@@ -1,0 +1,54 @@
+@base = http://localhost:3000/jurnal
+
+### 1. POST tambah jurnal
+POST {{base}}
+Content-Type: application/json
+
+{
+  "tanggal": "2026-09-02",
+  "ticker": "SUPA",
+  "namaPerusahaan": "PT Sumber Alfaria Trijaya",
+  "harga": 292,
+  "lot": 50,
+  "sekuritas": "Stockbit",
+  "status": "hold",
+  "alasan": "Harga menembus resisten 300 dengan volume naik."
+}
+
+### 2. POST jurnal kedua
+POST {{base}}
+Content-Type: application/json
+
+{
+  "tanggal": "2026-09-18",
+  "ticker": "BBCA",
+  "namaPerusahaan": "PT Bank Central Asia Tbk",
+  "harga": 10150,
+  "lot": 10,
+  "sekuritas": "Stockbit",
+  "status": "jual",
+  "alasan": "Saham berkapitalisasi besar dan likuid."
+}
+
+### 3. GET semua
+GET {{base}}
+
+### 4. GET satu
+GET {{base}}/1
+
+### 5. PATCH ubah status
+PATCH {{base}}/1
+Content-Type: application/json
+
+{
+  "status": "jual"
+}
+
+### 6. GET filter status (where)
+GET {{base}}?status=jual
+
+### 7. GET statistik (count)
+GET {{base}}/statistik
+
+### 8. DELETE
+DELETE {{base}}/2

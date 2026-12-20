@@ -467,3 +467,44 @@
   opacity: 0.6;
   cursor: wait;
 }
+
+/* ===== Week 12: pencarian, filter, muat lebih banyak ===== */
+.alat-daftar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.input-cari,
+.pilih-status {
+  padding: 8px 10px;
+  font: inherit;
+  background: #fff;
+  border: 1px solid var(--garis);
+  border-radius: 6px;
+}
+
+.input-cari {
+  flex: 1;
+  min-width: 0;
+}
+
+.tombol-muat {
+  display: block;
+  margin: 16px auto 0;
+  padding: 8px 18px;
+  color: var(--navy);
+  background: #fff;
+  border-color: var(--navy);
+}
+
+.tombol-muat:hover {
+  color: #fff;
+  background: var(--navy);
+}
+
+@media (max-width: 480px) {
+  .alat-daftar {
+    flex-direction: column;
+  }
+}

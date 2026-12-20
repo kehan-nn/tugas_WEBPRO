@@ -1,6 +1,9 @@
+import { memo } from 'react'
 import { formatRupiah, hitungTotal } from '../utils/format'
 
-function KartuJurnal({ ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, status, alasan, onUbahStatus, onHapus }) {
+// memo: kartu hanya dirender ulang jika data jurnalnya sendiri berubah
+function KartuJurnal({ jurnal, onUbahStatus, onHapus }) {
+  const { id, ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, status, alasan } = jurnal
   const total = hitungTotal({ harga, lot })
 
   return (
@@ -36,10 +39,10 @@ function KartuJurnal({ ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, s
       <p className="kartu-alasan">{alasan}</p>
 
       <div className="kartu-aksi">
-        <button type="button" className="tombol tombol-ubah" onClick={onUbahStatus}>
+        <button type="button" className="tombol tombol-ubah" onClick={() => onUbahStatus(jurnal)}>
           Ubah ke {status === 'hold' ? 'Jual' : 'Hold'}
         </button>
-        <button type="button" className="tombol tombol-hapus" onClick={onHapus}>
+        <button type="button" className="tombol tombol-hapus" onClick={() => onHapus(id)}>
           Hapus
         </button>
       </div>
@@ -47,4 +50,4 @@ function KartuJurnal({ ticker, namaPerusahaan, tanggal, harga, lot, sekuritas, s
   )
 }
 
-export default KartuJurnal
+export default memo(KartuJurnal)

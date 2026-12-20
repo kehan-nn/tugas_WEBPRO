@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { memo, useCallback, useEffect, useState } from 'react'
 import { ambilKurs } from '../services/kursApi'
 import { formatRupiah } from '../utils/format'
 
@@ -64,4 +64,4 @@ function KursPasar() {
   )
 }
 
-export default KursPasar
+export default memo(KursPasar)

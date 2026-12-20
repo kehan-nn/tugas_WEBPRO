@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Header from './components/Header'
 import RingkasanJurnal from './components/RingkasanJurnal'
 import KursPasar from './components/KursPasar'
@@ -54,13 +54,14 @@ function App() {
     setUser(null)
   }
 
-  // Dilempar ke FormJurnal; error dari backend ditangani di form
-  const tambahJurnal = async (jurnalBaru) => {
+   // useCallback: fungsi dibuat sekali saja, jadi KartuJurnal/FormJurnal (memo)
+  // tidak dirender ulang hanya karena App dirender ulang.
+  const tambahJurnal = useCallback(async (jurnalBaru) => {
     const tersimpan = await buatJurnal(jurnalBaru)
     setDaftarJurnal((sebelumnya) => [tersimpan, ...sebelumnya])
-  }
+  }, [])
 
-  const ubahStatus = async (jurnal) => {
+  const ubahStatus = useCallback(async (jurnal) => {
     try {
       const statusBaru = jurnal.status === 'hold' ? 'jual' : 'hold'
       const diperbarui = await ubahJurnal(jurnal.id, { status: statusBaru })
@@ -68,20 +69,29 @@ function App() {
     } catch (error) {
       setPesanError(error.message)
     }
-  }
+  }, [])
 
-  const hapus = async (id) => {
+  const hapus = useCallback(async (id) => {
     try {
       await hapusJurnal(id)
       setDaftarJurnal((sebelumnya) => sebelumnya.filter((jurnal) => jurnal.id !== id))
     } catch (error) {
       setPesanError(error.message)
     }
-  }
+  }, [])
 
-  const jumlahHold = daftarJurnal.filter((jurnal) => jurnal.status === 'hold').length
-  const jumlahJual = daftarJurnal.filter((jurnal) => jurnal.status === 'jual').length
-  const totalNilai = daftarJurnal.reduce((total, jurnal) => total + hitungTotal(jurnal), 0)
+  // useMemo: ringkasan dihitung satu kali jalan (satu loop), hanya saat daftar berubah
+  const { jumlahHold, jumlahJual, totalNilai } = useMemo(() => {
+    let jumlahHold = 0
+    let jumlahJual = 0
+    let totalNilai = 0
+    for (const jurnal of daftarJurnal) {
+      if (jurnal.status === 'hold') jumlahHold++
+      else if (jurnal.status === 'jual') jumlahJual++
+      totalNilai += hitungTotal(jurnal)
+    }
+    return { jumlahHold, jumlahJual, totalNilai }
+  }, [daftarJurnal])
 
   if (!user) {
     return (
