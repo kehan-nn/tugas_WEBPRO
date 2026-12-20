@@ -1,3 +1,4 @@
+// Bentuk data jurnal (mengikuti model Jurnal di prisma/schema.prisma)
 export class Jurnal {
   id: number;
   tanggal: string;
@@ -6,6 +7,8 @@ export class Jurnal {
   harga: number;
   lot: number;
   sekuritas: string;
-  status: 'hold' | 'jual';
+  status: string;
   alasan: string;
+  createdAt: Date;
+  updatedAt: Date;
 }

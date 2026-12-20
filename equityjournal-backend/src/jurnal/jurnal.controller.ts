@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
 import { JurnalService } from './jurnal.service.js';
 import { CreateJurnalDto } from './dto/create-jurnal.dto.js';
 import { UpdateJurnalDto } from './dto/update-jurnal.dto.js';
@@ -13,8 +13,14 @@ export class JurnalController {
   }
 
   @Get()
-  findAll() {
-    return this.jurnalService.findAll();
+  findAll(@Query('status') status?: string, @Query('ticker') ticker?: string) {
+    return this.jurnalService.findAll(status, ticker);
+  }
+
+  // Harus di atas ':id' supaya "statistik" tidak dianggap sebagai id
+  @Get('statistik')
+  statistik() {
+    return this.jurnalService.statistik();
   }
 
   @Get(':id')
