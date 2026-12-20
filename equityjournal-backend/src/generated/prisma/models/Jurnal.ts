@@ -30,12 +30,14 @@ export type JurnalAvgAggregateOutputType = {
   id: number | null
   harga: number | null
   lot: number | null
+  userId: number | null
 }
 
 export type JurnalSumAggregateOutputType = {
   id: number | null
   harga: number | null
   lot: number | null
+  userId: number | null
 }
 
 export type JurnalMinAggregateOutputType = {
@@ -50,6 +52,7 @@ export type JurnalMinAggregateOutputType = {
   alasan: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  userId: number | null
 }
 
 export type JurnalMaxAggregateOutputType = {
@@ -64,6 +67,7 @@ export type JurnalMaxAggregateOutputType = {
   alasan: string | null
   createdAt: Date | null
   updatedAt: Date | null
+  userId: number | null
 }
 
 export type JurnalCountAggregateOutputType = {
@@ -78,6 +82,7 @@ export type JurnalCountAggregateOutputType = {
   alasan: number
   createdAt: number
   updatedAt: number
+  userId: number
   _all: number
 }
 
@@ -86,12 +91,14 @@ export type JurnalAvgAggregateInputType = {
   id?: true
   harga?: true
   lot?: true
+  userId?: true
 }
 
 export type JurnalSumAggregateInputType = {
   id?: true
   harga?: true
   lot?: true
+  userId?: true
 }
 
 export type JurnalMinAggregateInputType = {
@@ -106,6 +113,7 @@ export type JurnalMinAggregateInputType = {
   alasan?: true
   createdAt?: true
   updatedAt?: true
+  userId?: true
 }
 
 export type JurnalMaxAggregateInputType = {
@@ -120,6 +128,7 @@ export type JurnalMaxAggregateInputType = {
   alasan?: true
   createdAt?: true
   updatedAt?: true
+  userId?: true
 }
 
 export type JurnalCountAggregateInputType = {
@@ -134,6 +143,7 @@ export type JurnalCountAggregateInputType = {
   alasan?: true
   createdAt?: true
   updatedAt?: true
+  userId?: true
   _all?: true
 }
 
@@ -235,6 +245,7 @@ export type JurnalGroupByOutputType = {
   alasan: string
   createdAt: Date
   updatedAt: Date
+  userId: number
   _count: JurnalCountAggregateOutputType | null
   _avg: JurnalAvgAggregateOutputType | null
   _sum: JurnalSumAggregateOutputType | null
@@ -272,6 +283,8 @@ export type JurnalWhereInput = {
   alasan?: Prisma.StringFilter<"Jurnal"> | string
   createdAt?: Prisma.DateTimeFilter<"Jurnal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Jurnal"> | Date | string
+  userId?: Prisma.IntFilter<"Jurnal"> | number
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type JurnalOrderByWithRelationInput = {
@@ -286,11 +299,13 @@ export type JurnalOrderByWithRelationInput = {
   alasan?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type JurnalWhereUniqueInput = Prisma.AtLeast<{
   id?: number
-  ticker_tanggal?: Prisma.JurnalTickerTanggalCompoundUniqueInput
+  userId_ticker_tanggal?: Prisma.JurnalUserIdTickerTanggalCompoundUniqueInput
   AND?: Prisma.JurnalWhereInput | Prisma.JurnalWhereInput[]
   OR?: Prisma.JurnalWhereInput[]
   NOT?: Prisma.JurnalWhereInput | Prisma.JurnalWhereInput[]
@@ -304,7 +319,9 @@ export type JurnalWhereUniqueInput = Prisma.AtLeast<{
   alasan?: Prisma.StringFilter<"Jurnal"> | string
   createdAt?: Prisma.DateTimeFilter<"Jurnal"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Jurnal"> | Date | string
-}, "id" | "ticker_tanggal">
+  userId?: Prisma.IntFilter<"Jurnal"> | number
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+}, "id" | "userId_ticker_tanggal">
 
 export type JurnalOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -318,6 +335,7 @@ export type JurnalOrderByWithAggregationInput = {
   alasan?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
   _count?: Prisma.JurnalCountOrderByAggregateInput
   _avg?: Prisma.JurnalAvgOrderByAggregateInput
   _max?: Prisma.JurnalMaxOrderByAggregateInput
@@ -340,6 +358,7 @@ export type JurnalScalarWhereWithAggregatesInput = {
   alasan?: Prisma.StringWithAggregatesFilter<"Jurnal"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Jurnal"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Jurnal"> | Date | string
+  userId?: Prisma.IntWithAggregatesFilter<"Jurnal"> | number
 }
 
 export type JurnalCreateInput = {
@@ -353,6 +372,7 @@ export type JurnalCreateInput = {
   alasan: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutJurnalInput
 }
 
 export type JurnalUncheckedCreateInput = {
@@ -367,6 +387,7 @@ export type JurnalUncheckedCreateInput = {
   alasan: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  userId: number
 }
 
 export type JurnalUpdateInput = {
@@ -380,6 +401,7 @@ export type JurnalUpdateInput = {
   alasan?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutJurnalNestedInput
 }
 
 export type JurnalUncheckedUpdateInput = {
@@ -394,6 +416,7 @@ export type JurnalUncheckedUpdateInput = {
   alasan?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type JurnalCreateManyInput = {
@@ -408,6 +431,7 @@ export type JurnalCreateManyInput = {
   alasan: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  userId: number
 }
 
 export type JurnalUpdateManyMutationInput = {
@@ -435,9 +459,21 @@ export type JurnalUncheckedUpdateManyInput = {
   alasan?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  userId?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
-export type JurnalTickerTanggalCompoundUniqueInput = {
+export type JurnalListRelationFilter = {
+  every?: Prisma.JurnalWhereInput
+  some?: Prisma.JurnalWhereInput
+  none?: Prisma.JurnalWhereInput
+}
+
+export type JurnalOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
+}
+
+export type JurnalUserIdTickerTanggalCompoundUniqueInput = {
+  userId: number
   ticker: string
   tanggal: string
 }
@@ -454,12 +490,14 @@ export type JurnalCountOrderByAggregateInput = {
   alasan?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type JurnalAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   harga?: Prisma.SortOrder
   lot?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type JurnalMaxOrderByAggregateInput = {
@@ -474,6 +512,7 @@ export type JurnalMaxOrderByAggregateInput = {
   alasan?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type JurnalMinOrderByAggregateInput = {
@@ -488,28 +527,182 @@ export type JurnalMinOrderByAggregateInput = {
   alasan?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
 export type JurnalSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   harga?: Prisma.SortOrder
   lot?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type JurnalCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.JurnalCreateWithoutUserInput, Prisma.JurnalUncheckedCreateWithoutUserInput> | Prisma.JurnalCreateWithoutUserInput[] | Prisma.JurnalUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JurnalCreateOrConnectWithoutUserInput | Prisma.JurnalCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.JurnalCreateManyUserInputEnvelope
+  connect?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type JurnalUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.JurnalCreateWithoutUserInput, Prisma.JurnalUncheckedCreateWithoutUserInput> | Prisma.JurnalCreateWithoutUserInput[] | Prisma.JurnalUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JurnalCreateOrConnectWithoutUserInput | Prisma.JurnalCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.JurnalCreateManyUserInputEnvelope
+  connect?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type JurnalUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.JurnalCreateWithoutUserInput, Prisma.JurnalUncheckedCreateWithoutUserInput> | Prisma.JurnalCreateWithoutUserInput[] | Prisma.JurnalUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JurnalCreateOrConnectWithoutUserInput | Prisma.JurnalCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.JurnalUpsertWithWhereUniqueWithoutUserInput | Prisma.JurnalUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.JurnalCreateManyUserInputEnvelope
+  set?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  disconnect?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  delete?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  connect?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  update?: Prisma.JurnalUpdateWithWhereUniqueWithoutUserInput | Prisma.JurnalUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.JurnalUpdateManyWithWhereWithoutUserInput | Prisma.JurnalUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.JurnalScalarWhereInput | Prisma.JurnalScalarWhereInput[]
+}
+
+export type JurnalUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.JurnalCreateWithoutUserInput, Prisma.JurnalUncheckedCreateWithoutUserInput> | Prisma.JurnalCreateWithoutUserInput[] | Prisma.JurnalUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.JurnalCreateOrConnectWithoutUserInput | Prisma.JurnalCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.JurnalUpsertWithWhereUniqueWithoutUserInput | Prisma.JurnalUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.JurnalCreateManyUserInputEnvelope
+  set?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  disconnect?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  delete?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  connect?: Prisma.JurnalWhereUniqueInput | Prisma.JurnalWhereUniqueInput[]
+  update?: Prisma.JurnalUpdateWithWhereUniqueWithoutUserInput | Prisma.JurnalUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.JurnalUpdateManyWithWhereWithoutUserInput | Prisma.JurnalUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.JurnalScalarWhereInput | Prisma.JurnalScalarWhereInput[]
+}
+
+export type JurnalCreateWithoutUserInput = {
+  tanggal: string
+  ticker: string
+  namaPerusahaan?: string
+  harga: number
+  lot: number
+  sekuritas: string
+  status: string
+  alasan: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JurnalUncheckedCreateWithoutUserInput = {
+  id?: number
+  tanggal: string
+  ticker: string
+  namaPerusahaan?: string
+  harga: number
+  lot: number
+  sekuritas: string
+  status: string
+  alasan: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JurnalCreateOrConnectWithoutUserInput = {
+  where: Prisma.JurnalWhereUniqueInput
+  create: Prisma.XOR<Prisma.JurnalCreateWithoutUserInput, Prisma.JurnalUncheckedCreateWithoutUserInput>
+}
+
+export type JurnalCreateManyUserInputEnvelope = {
+  data: Prisma.JurnalCreateManyUserInput | Prisma.JurnalCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type JurnalUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.JurnalWhereUniqueInput
+  update: Prisma.XOR<Prisma.JurnalUpdateWithoutUserInput, Prisma.JurnalUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.JurnalCreateWithoutUserInput, Prisma.JurnalUncheckedCreateWithoutUserInput>
+}
+
+export type JurnalUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.JurnalWhereUniqueInput
+  data: Prisma.XOR<Prisma.JurnalUpdateWithoutUserInput, Prisma.JurnalUncheckedUpdateWithoutUserInput>
+}
+
+export type JurnalUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.JurnalScalarWhereInput
+  data: Prisma.XOR<Prisma.JurnalUpdateManyMutationInput, Prisma.JurnalUncheckedUpdateManyWithoutUserInput>
+}
+
+export type JurnalScalarWhereInput = {
+  AND?: Prisma.JurnalScalarWhereInput | Prisma.JurnalScalarWhereInput[]
+  OR?: Prisma.JurnalScalarWhereInput[]
+  NOT?: Prisma.JurnalScalarWhereInput | Prisma.JurnalScalarWhereInput[]
+  id?: Prisma.IntFilter<"Jurnal"> | number
+  tanggal?: Prisma.StringFilter<"Jurnal"> | string
+  ticker?: Prisma.StringFilter<"Jurnal"> | string
+  namaPerusahaan?: Prisma.StringFilter<"Jurnal"> | string
+  harga?: Prisma.IntFilter<"Jurnal"> | number
+  lot?: Prisma.IntFilter<"Jurnal"> | number
+  sekuritas?: Prisma.StringFilter<"Jurnal"> | string
+  status?: Prisma.StringFilter<"Jurnal"> | string
+  alasan?: Prisma.StringFilter<"Jurnal"> | string
+  createdAt?: Prisma.DateTimeFilter<"Jurnal"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Jurnal"> | Date | string
+  userId?: Prisma.IntFilter<"Jurnal"> | number
+}
+
+export type JurnalCreateManyUserInput = {
+  id?: number
+  tanggal: string
+  ticker: string
+  namaPerusahaan?: string
+  harga: number
+  lot: number
+  sekuritas: string
+  status: string
+  alasan: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type JurnalUpdateWithoutUserInput = {
+  tanggal?: Prisma.StringFieldUpdateOperationsInput | string
+  ticker?: Prisma.StringFieldUpdateOperationsInput | string
+  namaPerusahaan?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  lot?: Prisma.IntFieldUpdateOperationsInput | number
+  sekuritas?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  alasan?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JurnalUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tanggal?: Prisma.StringFieldUpdateOperationsInput | string
+  ticker?: Prisma.StringFieldUpdateOperationsInput | string
+  namaPerusahaan?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  lot?: Prisma.IntFieldUpdateOperationsInput | number
+  sekuritas?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  alasan?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type JurnalUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  tanggal?: Prisma.StringFieldUpdateOperationsInput | string
+  ticker?: Prisma.StringFieldUpdateOperationsInput | string
+  namaPerusahaan?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  lot?: Prisma.IntFieldUpdateOperationsInput | number
+  sekuritas?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  alasan?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -526,6 +719,8 @@ export type JurnalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   alasan?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jurnal"]>
 
 export type JurnalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -540,6 +735,8 @@ export type JurnalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   alasan?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jurnal"]>
 
 export type JurnalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -554,6 +751,8 @@ export type JurnalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   alasan?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  userId?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jurnal"]>
 
 export type JurnalSelectScalar = {
@@ -568,13 +767,25 @@ export type JurnalSelectScalar = {
   alasan?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  userId?: boolean
 }
 
-export type JurnalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tanggal" | "ticker" | "namaPerusahaan" | "harga" | "lot" | "sekuritas" | "status" | "alasan" | "createdAt" | "updatedAt", ExtArgs["result"]["jurnal"]>
+export type JurnalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tanggal" | "ticker" | "namaPerusahaan" | "harga" | "lot" | "sekuritas" | "status" | "alasan" | "createdAt" | "updatedAt" | "userId", ExtArgs["result"]["jurnal"]>
+export type JurnalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type JurnalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
+export type JurnalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+}
 
 export type $JurnalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Jurnal"
-  objects: {}
+  objects: {
+    user: Prisma.$UserPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     tanggal: string
@@ -587,6 +798,7 @@ export type $JurnalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     alasan: string
     createdAt: Date
     updatedAt: Date
+    userId: number
   }, ExtArgs["result"]["jurnal"]>
   composites: {}
 }
@@ -981,6 +1193,7 @@ readonly fields: JurnalFieldRefs;
  */
 export interface Prisma__JurnalClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1021,6 +1234,7 @@ export interface JurnalFieldRefs {
   readonly alasan: Prisma.FieldRef<"Jurnal", 'String'>
   readonly createdAt: Prisma.FieldRef<"Jurnal", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Jurnal", 'DateTime'>
+  readonly userId: Prisma.FieldRef<"Jurnal", 'Int'>
 }
     
 
@@ -1037,6 +1251,10 @@ export type JurnalFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
   /**
    * Filter, which Jurnal to fetch.
    */
@@ -1056,6 +1274,10 @@ export type JurnalFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
+  /**
    * Filter, which Jurnal to fetch.
    */
   where: Prisma.JurnalWhereUniqueInput
@@ -1073,6 +1295,10 @@ export type JurnalFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
   /**
    * Filter, which Jurnal to fetch.
    */
@@ -1122,6 +1348,10 @@ export type JurnalFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
+  /**
    * Filter, which Jurnal to fetch.
    */
   where?: Prisma.JurnalWhereInput
@@ -1169,6 +1399,10 @@ export type JurnalFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
   /**
    * Filter, which Jurnals to fetch.
    */
@@ -1218,6 +1452,10 @@ export type JurnalCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
+  /**
    * The data needed to create a Jurnal.
    */
   data: Prisma.XOR<Prisma.JurnalCreateInput, Prisma.JurnalUncheckedCreateInput>
@@ -1251,6 +1489,10 @@ export type JurnalCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    */
   data: Prisma.JurnalCreateManyInput | Prisma.JurnalCreateManyInput[]
   skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalIncludeCreateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1265,6 +1507,10 @@ export type JurnalUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
   /**
    * The data needed to update a Jurnal.
    */
@@ -1317,6 +1563,10 @@ export type JurnalUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensio
    * Limit how many Jurnals to update.
    */
   limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
@@ -1331,6 +1581,10 @@ export type JurnalUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
   /**
    * The filter to search for the Jurnal to update in case it exists.
    */
@@ -1357,6 +1611,10 @@ export type JurnalDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
   /**
    * Filter which Jurnal to delete.
    */
@@ -1389,4 +1647,8 @@ export type JurnalDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Jurnal
    */
   omit?: Prisma.JurnalOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JurnalInclude<ExtArgs> | null
 }

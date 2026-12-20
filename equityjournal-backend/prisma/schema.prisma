@@ -7,6 +7,17 @@ datasource db {
   provider = "postgresql"
 }
 
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  nama      String
+  password  String   // hash bcrypt, BUKAN plaintext
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  jurnal Jurnal[]
+}
+
 model Jurnal {
   id             Int      @id @default(autoincrement())
   tanggal        String
@@ -20,5 +31,9 @@ model Jurnal {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  @@unique([ticker, tanggal])
+  // Pemilik jurnal: setiap user hanya boleh melihat/mengubah jurnalnya sendiri
+  userId Int
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, ticker, tanggal])
 }

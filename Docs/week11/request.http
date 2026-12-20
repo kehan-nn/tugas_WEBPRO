@@ -1,0 +1,36 @@
+### Variabel
+@host = http://localhost:3000
+
+### 1. Registrasi
+POST {{host}}/auth/register
+Content-Type: application/json
+
+{ "nama": "Kehann", "email": "kehan@mail.com", "password": "wok12345" }
+
+### 2. Login -> salin accessToken dari response
+# @name login
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "kehan@mail.com", "password": "wok12345" }
+
+### 3. Endpoint privat DENGAN token (200)
+GET {{host}}/jurnal
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 4. Endpoint privat TANPA token (401)
+GET {{host}}/jurnal
+
+### 5. Endpoint privat dengan token palsu (401)
+GET {{host}}/jurnal
+Authorization: Bearer token.palsu.sekali
+
+### 6. Profil user yang sedang login
+GET {{host}}/auth/me
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 7. Rate limiting: kirim request ini 6x berturut-turut -> percobaan ke-6 mendapat 429
+POST {{host}}/auth/login
+Content-Type: application/json
+
+{ "email": "budi@mail.com", "password": "salahsalah1" }

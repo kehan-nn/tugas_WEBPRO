@@ -1,9 +1,12 @@
-function Header({ judul, deskripsi }) {
+function Header({ judul, deskripsi, children }) {
   return (
     <header className="header">
       <div className="kontainer header-isi">
-        <h1 className="header-judul">{judul}</h1>
-        <p className="header-deskripsi">{deskripsi}</p>
+        <div>
+          <h1 className="header-judul">{judul}</h1>
+          <p className="header-deskripsi">{deskripsi}</p>
+        </div>
+        {children && <div className="header-aksi">{children}</div>}
       </div>
     </header>
   )

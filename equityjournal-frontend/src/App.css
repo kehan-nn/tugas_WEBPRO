@@ -394,3 +394,76 @@
 .pesan-error-teks {
   margin: 0;
 }
+/* ---------- Auth (login / registrasi) ---------- */
+.header-isi {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-aksi {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-user {
+  color: #c7d3e6;
+  font-weight: 600;
+}
+
+.tombol-keluar {
+  color: #fff;
+  background: transparent;
+  border-color: #c7d3e6;
+}
+
+.tombol-keluar:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.utama-auth {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.form-auth {
+  width: 100%;
+  max-width: 400px;
+}
+
+.pesan-sukses {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: #0f5132;
+  background: #d1e7dd;
+  border: 1px solid #a3cfbb;
+  border-radius: 6px;
+}
+
+.auth-ganti {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--teks-redup);
+}
+
+.tombol-tautan {
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--navy);
+  background: none;
+  border: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.tombol-utama:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}

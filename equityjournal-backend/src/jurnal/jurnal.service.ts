@@ -9,19 +9,20 @@ export class JurnalService {
   constructor(private readonly prisma: PrismaService) {}
 
   // Jurnal dianggap duplikat jika ticker + tanggal sama (selain dirinya sendiri)
-  private async cekDuplikat(ticker: string, tanggal: string, abaikanId?: number) {
+  private async cekDuplikat(userId: number, ticker: string, tanggal: string, abaikanId?: number) {
     const ada = await this.prisma.jurnal.findFirst({
-      where: { ticker, tanggal, NOT: abaikanId ? { id: abaikanId } : undefined },
+      where: { userId, ticker, tanggal, NOT: abaikanId ? { id: abaikanId } : undefined },
     });
     if (ada) {
       throw new ConflictException(`Jurnal ${ticker} pada tanggal ${tanggal} sudah ada`);
     }
   }
 
-  async create(dto: CreateJurnalDto): Promise<Jurnal> {
-    await this.cekDuplikat(dto.ticker, dto.tanggal);
+  async create(userId: number, dto: CreateJurnalDto): Promise<Jurnal> {
+    await this.cekDuplikat(userId, dto.ticker, dto.tanggal);
     return this.prisma.jurnal.create({
       data: {
+        userId,
         tanggal: dto.tanggal,
         ticker: dto.ticker,
         namaPerusahaan: dto.namaPerusahaan ?? '',
@@ -35,9 +36,10 @@ export class JurnalService {
   }
 
   // Filter opsional: ?status=hold dan/atau ?ticker=BBCA
-  findAll(status?: string, ticker?: string): Promise<Jurnal[]> {
+  findAll(userId: number, status?: string, ticker?: string): Promise<Jurnal[]> {
     return this.prisma.jurnal.findMany({
       where: {
+        userId,
         ...(status ? { status } : {}),
         ...(ticker ? { ticker: ticker.toUpperCase() } : {}),
       },
@@ -45,32 +47,34 @@ export class JurnalService {
     });
   }
 
-  async findOne(id: number): Promise<Jurnal> {
-    const jurnal = await this.prisma.jurnal.findUnique({ where: { id } });
+  // Hanya mencari jurnal milik user yang login. Jurnal milik orang lain dijawab 404
+  // (bukan 403) supaya keberadaan datanya tidak bocor.
+  async findOne(userId: number, id: number): Promise<Jurnal> {
+    const jurnal = await this.prisma.jurnal.findFirst({ where: { id, userId } });
     if (!jurnal) {
       throw new NotFoundException(`Jurnal dengan id ${id} tidak ditemukan`);
     }
     return jurnal;
   }
 
-  async update(id: number, dto: UpdateJurnalDto): Promise<Jurnal> {
-    const jurnal = await this.findOne(id);
-    await this.cekDuplikat(dto.ticker ?? jurnal.ticker, dto.tanggal ?? jurnal.tanggal, id);
+  async update(userId: number, id: number, dto: UpdateJurnalDto): Promise<Jurnal> {
+    const jurnal = await this.findOne(userId, id);
+    await this.cekDuplikat(userId, dto.ticker ?? jurnal.ticker, dto.tanggal ?? jurnal.tanggal, id);
     return this.prisma.jurnal.update({ where: { id }, data: dto });
   }
 
-  async remove(id: number): Promise<{ pesan: string }> {
-    const jurnal = await this.findOne(id);
+  async remove(userId: number, id: number): Promise<{ pesan: string }> {
+    const jurnal = await this.findOne(userId, id);
     await this.prisma.jurnal.delete({ where: { id } });
     return { pesan: `Jurnal ${jurnal.ticker} berhasil dihapus` };
   }
 
   // Query lanjutan: statistik sederhana memakai count
-  async statistik() {
+  async statistik(userId: number) {
     const [total, hold, jual] = await Promise.all([
-      this.prisma.jurnal.count(),
-      this.prisma.jurnal.count({ where: { status: 'hold' } }),
-      this.prisma.jurnal.count({ where: { status: 'jual' } }),
+      this.prisma.jurnal.count({ where: { userId } }),
+      this.prisma.jurnal.count({ where: { userId, status: 'hold' } }),
+      this.prisma.jurnal.count({ where: { userId, status: 'jual' } }),
     ]);
     return { total, hold, jual };
   }

@@ -5,11 +5,15 @@ import KursPasar from './components/KursPasar'
 import FormJurnal from './components/FormJurnal'
 import DaftarJurnal from './components/DaftarJurnal'
 import Footer from './components/Footer'
+import FormAuth from './components/FormAuth'
+import { daftar, keluar, masuk } from './services/authApi'
+import { aturSaatTidakAuth, ambilToken, ambilUser } from './services/http'
 import { ambilSemuaJurnal, buatJurnal, ubahJurnal, hapusJurnal } from './services/jurnalApi'
 import { hitungTotal } from './utils/format'
 import './App.css'
 
 function App() {
+  const [user, setUser] = useState(() => (ambilToken() ? ambilUser() : null))
   const [daftarJurnal, setDaftarJurnal] = useState([])
   const [memuat, setMemuat] = useState(true)
   const [pesanError, setPesanError] = useState('')
@@ -26,9 +30,29 @@ function App() {
     }
   }
 
+  // Jika server menolak token (401), kembali ke halaman login
   useEffect(() => {
-    muatJurnal()
+    aturSaatTidakAuth(() => {
+      setDaftarJurnal([])
+      setUser(null)
+    })
   }, [])
+
+  // Data jurnal hanya dimuat setelah user login
+  useEffect(() => {
+    if (user) muatJurnal()
+  }, [user])
+
+  const handleMasuk = async (email, password) => {
+    setUser(await masuk(email, password))
+  }
+
+  const handleKeluar = () => {
+    keluar()
+    setDaftarJurnal([])
+    setPesanError('')
+    setUser(null)
+  }
 
   // Dilempar ke FormJurnal; error dari backend ditangani di form
   const tambahJurnal = async (jurnalBaru) => {
@@ -59,12 +83,32 @@ function App() {
   const jumlahJual = daftarJurnal.filter((jurnal) => jurnal.status === 'jual').length
   const totalNilai = daftarJurnal.reduce((total, jurnal) => total + hitungTotal(jurnal), 0)
 
+  if (!user) {
+    return (
+      <>
+        <Header
+          judul="EquityJournal"
+          deskripsi="Catat transaksi saham, alasan beli, dan evaluasinya di satu tempat."
+        />
+        <main className="kontainer utama utama-auth">
+          <FormAuth onMasuk={handleMasuk} onDaftar={daftar} />
+        </main>
+        <Footer namaAplikasi="EquityJournal" tahun={2026} />
+      </>
+    )
+  }
+
   return (
     <>
       <Header
         judul="EquityJournal"
         deskripsi="Catat transaksi saham, alasan beli, dan evaluasinya di satu tempat."
-      />
+      >
+        <span className="header-user">{user.nama}</span>
+        <button type="button" className="tombol tombol-keluar" onClick={handleKeluar}>
+          Keluar
+        </button>
+      </Header>
       <main className="kontainer utama">
         <RingkasanJurnal
           total={daftarJurnal.length}
